@@ -5,7 +5,7 @@ const pick = (on: boolean) => `cursor-pointer rounded-full border-3 px-3 py-1 ca
 export function Row({ label, children }: { label: string; children: ReactNode }) {
   return <fieldset className="mt-4"><legend className="mb-2 text-lg">{label}</legend><div className="flex flex-wrap gap-2">{children}</div></fieldset>
 }
-export function Choices({ setting, options, color, disabled }: { setting: 'theme' | 'skin' | 'board' | 'speed' | 'paddle' | 'ball'; options: object; color?: (k: string) => string; disabled?: boolean }) {
+export function Choices({ setting, options, color, disabled }: { setting: 'theme' | 'skin' | 'board' | 'speed' | 'paddle' | 'ball' | 'tiles' | 'size' | 'blocks' | 'ship'; options: object; color?: (k: string) => string; disabled?: boolean }) {
   const s = useSettings()
   return Object.keys(options).map(k => (
     <button key={k} disabled={disabled} aria-pressed={s[setting] === k} onClick={e => { update({ [setting]: k }); e.currentTarget.blur() }} className={`${pick(s[setting] === k)} disabled:cursor-default disabled:opacity-50`}>
@@ -18,8 +18,8 @@ export function SettingsPanel() {
   const [open, setOpen] = useState(false)
   return (
     <>
-      <button onClick={() => setOpen(!open)} className="fixed right-4 bottom-4 z-20 cursor-pointer rounded-full border-3 border-ink bg-accent px-5 py-3 text-lg text-[#4a2f55] shadow-[0_5px_0_var(--color-shadow)]">
-        {open ? 'Done' : `${s.avatar} Customize`}
+      <button onClick={() => setOpen(!open)} className="fixed right-4 bottom-4 z-20 cursor-pointer rounded-full border-3 border-ink bg-accent px-5 py-3 text-lg text-[#4a2f55] max-sm:px-3 max-sm:py-2 shadow-[0_5px_0_var(--color-shadow)]">
+        {open ? 'Done' : <>{s.avatar}<span className="max-sm:sr-only"> Customize</span></>}
       </button>
       {open && (
         <div role="dialog" aria-label="Customize" className="fixed right-4 bottom-22 z-20 max-h-[75vh] w-[min(22rem,calc(100vw-2rem))] overflow-y-auto rounded-3xl border-3 border-ink bg-card p-5 shadow-[0_8px_0_var(--color-shadow)]">

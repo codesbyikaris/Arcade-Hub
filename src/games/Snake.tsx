@@ -75,6 +75,12 @@ export default function Snake() {
     return () => clearTimeout(id)
   }, [status, view, name, avatar, speed])
 
+  useEffect(() => {
+    // Pause when the player switches app or tab
+    const hide = () => { if (document.hidden) setStatus(v => v === 'playing' ? 'paused' : v) }
+    document.addEventListener('visibilitychange', hide)
+    return () => document.removeEventListener('visibilitychange', hide)
+  }, [])
   const start = () => {
     if (status !== 'paused') { game.current = newGame(); setView(game.current) }
     ;(document.activeElement as HTMLElement)?.blur()
@@ -102,7 +108,8 @@ export default function Snake() {
             </div>
           )}
         </div>
-        <p className="mt-5 min-h-6 text-center text-lg">{view.active ? POWERS[view.active].label : 'Arrows or WASD to steer, P to pause, swipe on phones'}</p>
+        {status === 'playing' && <button onClick={() => setStatus('paused')} className="mx-auto mt-4 block cursor-pointer rounded-full border-3 border-ink bg-card px-8 py-3 text-xl">⏸ Pause</button>}
+        <p className="mt-5 min-h-6 text-center text-lg">{view.active ? POWERS[view.active].label : 'Arrows or WASD to steer, swipe on phones'}</p>
       </section>
       <aside className="w-full rounded-3xl border-3 border-ink bg-card p-6 shadow-[0_8px_0_var(--color-shadow)]">
         <h2 className="text-2xl">Game settings</h2>

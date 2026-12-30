@@ -72,6 +72,12 @@ export default function Breakout() {
     return () => cancelAnimationFrame(frame)
   }, [status, paddle, ball, name, avatar])
 
+  useEffect(() => {
+    // Pause when the player switches app or tab
+    const hide = () => { if (document.hidden) setStatus(v => v === 'playing' ? 'paused' : v) }
+    document.addEventListener('visibilitychange', hide)
+    return () => document.removeEventListener('visibilitychange', hide)
+  }, [])
   const start = () => {
     if (status !== 'paused') game.current = newGame()
     ;(document.activeElement as HTMLElement)?.blur()
@@ -93,7 +99,8 @@ export default function Breakout() {
             </div>
           )}
         </div>
-        <p className="mt-5 text-center">Move with the mouse, a finger or the arrow keys. P pauses.</p>
+        {status === 'playing' && <button onClick={() => setStatus('paused')} className="mx-auto mt-4 block cursor-pointer rounded-full border-3 border-ink bg-card px-8 py-3 text-xl">⏸ Pause</button>}
+        <p className="mt-5 text-center">Move with the mouse, a finger or the arrow keys.</p>
       </section>
       <aside className="w-full rounded-3xl border-3 border-ink bg-card p-6 shadow-[0_8px_0_var(--color-shadow)]">
         <h2 className="text-2xl">Game settings</h2>

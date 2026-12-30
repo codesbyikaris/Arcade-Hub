@@ -4,9 +4,13 @@ export const SKINS = { berry: ['#7c5cd6', '#9b7df0'], bubblegum: ['#e8558f', '#f
 export const BOARDS = { meadow: ['#c2e66f', '#b5dc5f'], picnic: ['#ffd9d9', '#ffc7c7'], pond: ['#bfe8f5', '#acdfef'], dusk: ['#4b4178', '#443a70'] }
 export const PADDLES = { mint: '#2ee6c5', pink: '#ff5d8f', sun: '#ffd23f' }
 export const BALLS = { pearl: '#ffffff', lemon: '#fff36b', sky: '#7fd8ff' }
+export const TILES = { candy: 320, ocean: 170, forest: 60 }
+export const SIZES = { '4×4': 4, '5×5': 5 }
+export const BLOCKS = { jelly: 320, reef: 160, sunset: 10 }
+export const SHIPS = { silver: '#e9ecf8', teal: '#2ee6c5', gold: '#ffd23f' }
 export const AVATARS = ['🐱', '🐸', '🐰', '🦊', '🐼', '🐣']
 export const SPEEDS = { chill: 1.35, normal: 1, zippy: 0.75 }
-const defaults = { name: 'Player', avatar: '🐱', theme: 'peach' as keyof typeof THEMES, skin: 'berry' as keyof typeof SKINS, board: 'meadow' as keyof typeof BOARDS, speed: 'normal' as keyof typeof SPEEDS, paddle: 'mint' as keyof typeof PADDLES, ball: 'pearl' as keyof typeof BALLS, sound: true, music: false }
+const defaults = { name: 'Player', avatar: '🐱', theme: 'peach' as keyof typeof THEMES, skin: 'berry' as keyof typeof SKINS, board: 'meadow' as keyof typeof BOARDS, speed: 'normal' as keyof typeof SPEEDS, paddle: 'mint' as keyof typeof PADDLES, ball: 'pearl' as keyof typeof BALLS, tiles: 'candy' as keyof typeof TILES, size: '4×4' as keyof typeof SIZES, blocks: 'jelly' as keyof typeof BLOCKS, ship: 'silver' as keyof typeof SHIPS, sound: true, music: false }
 export type Settings = typeof defaults
 
 let state: Settings = defaults
