@@ -1,0 +1,10 @@
+@import "tailwindcss";
+@theme {
+  --font-display: "Fredoka Variable", sans-serif;
+  --color-bg: #ffe3ec; --color-dot: #ffcfde; --color-card: #fffafc; --color-ink: #4a2f55; --color-accent: #ffc94d; --color-shadow: #e59ab6;
+}
+:root[data-theme="mint"] { --color-bg: #d5f3e6; --color-dot: #bfe9d7; --color-card: #f8fffc; --color-ink: #1f4a44; --color-shadow: #86c9b0; }
+:root[data-theme="lavender"] { --color-bg: #e6e0ff; --color-dot: #d6ccff; --color-card: #fbfaff; --color-ink: #382d6b; --color-shadow: #a99be8; }
+:root[data-theme="night"] { --color-bg: #2b2350; --color-dot: #382e66; --color-card: #3d3370; --color-ink: #fff0f6; --color-shadow: #171130; }
+body { background: radial-gradient(var(--color-dot) 3px, transparent 3px) 0 0 / 34px 34px, var(--color-bg); color: var(--color-ink); font-family: var(--font-display); min-height: 100vh; }
+h1, h2, button { font-weight: 600; }
