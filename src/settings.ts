@@ -2,9 +2,11 @@ import { useSyncExternalStore } from 'react'
 export const THEMES = { peach: '#ffb3c9', mint: '#8fdcc0', lavender: '#b4a5ff', night: '#2b2350' }
 export const SKINS = { berry: ['#7c5cd6', '#9b7df0'], bubblegum: ['#e8558f', '#ff77ab'], ocean: ['#1f86c9', '#3ba6e8'], tangerine: ['#e8752f', '#ff9650'] }
 export const BOARDS = { meadow: ['#c2e66f', '#b5dc5f'], picnic: ['#ffd9d9', '#ffc7c7'], pond: ['#bfe8f5', '#acdfef'], dusk: ['#4b4178', '#443a70'] }
+export const PADDLES = { mint: '#2ee6c5', pink: '#ff5d8f', sun: '#ffd23f' }
+export const BALLS = { pearl: '#ffffff', lemon: '#fff36b', sky: '#7fd8ff' }
 export const AVATARS = ['🐱', '🐸', '🐰', '🦊', '🐼', '🐣']
 export const SPEEDS = { chill: 1.35, normal: 1, zippy: 0.75 }
-const defaults = { name: 'Player', avatar: '🐱', theme: 'peach' as keyof typeof THEMES, skin: 'berry' as keyof typeof SKINS, board: 'meadow' as keyof typeof BOARDS, speed: 'normal' as keyof typeof SPEEDS, sound: true, music: false }
+const defaults = { name: 'Player', avatar: '🐱', theme: 'peach' as keyof typeof THEMES, skin: 'berry' as keyof typeof SKINS, board: 'meadow' as keyof typeof BOARDS, speed: 'normal' as keyof typeof SPEEDS, paddle: 'mint' as keyof typeof PADDLES, ball: 'pearl' as keyof typeof BALLS, sound: true, music: false }
 export type Settings = typeof defaults
 
 let state: Settings = defaults

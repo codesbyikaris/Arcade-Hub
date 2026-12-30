@@ -5,7 +5,7 @@ const pick = (on: boolean) => `cursor-pointer rounded-full border-3 px-3 py-1 ca
 export function Row({ label, children }: { label: string; children: ReactNode }) {
   return <fieldset className="mt-4"><legend className="mb-2 text-lg">{label}</legend><div className="flex flex-wrap gap-2">{children}</div></fieldset>
 }
-export function Choices({ setting, options, color, disabled }: { setting: 'theme' | 'skin' | 'board' | 'speed'; options: object; color?: (k: string) => string; disabled?: boolean }) {
+export function Choices({ setting, options, color, disabled }: { setting: 'theme' | 'skin' | 'board' | 'speed' | 'paddle' | 'ball'; options: object; color?: (k: string) => string; disabled?: boolean }) {
   const s = useSettings()
   return Object.keys(options).map(k => (
     <button key={k} disabled={disabled} aria-pressed={s[setting] === k} onClick={e => { update({ [setting]: k }); e.currentTarget.blur() }} className={`${pick(s[setting] === k)} disabled:cursor-default disabled:opacity-50`}>

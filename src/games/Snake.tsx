@@ -48,7 +48,7 @@ export default function Snake() {
   const [scores, setScores] = useState<Score[]>([])
   const { name, avatar, skin, board, speed } = useSettings()
 
-  useEffect(() => { topScores().then(setScores) }, [])
+  useEffect(() => { topScores('snake').then(setScores) }, [])
   useEffect(() => { draw(canvas.current!.getContext('2d')!, view, SKINS[skin], BOARDS[board]) }, [view, skin, board])
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
@@ -69,7 +69,7 @@ export default function Snake() {
       if (next.active && next.ticks === 50) beep(990)
       if (next.over) {
         beep(140); setStatus('over')
-        if (next.score) saveScore({ name: `${avatar} ${name || 'Player'} (${speed})`, score: next.score }).then(topScores).then(setScores)
+        if (next.score) saveScore('snake', { name: `${avatar} ${name || 'Player'} (${speed})`, score: next.score }).then(() => topScores('snake')).then(setScores)
       }
     }, Math.max(75, 150 - view.eaten * 3) * SPEEDS[speed])
     return () => clearTimeout(id)
